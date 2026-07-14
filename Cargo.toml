@@ -1,0 +1,22 @@
+[package]
+name = "lumen"
+version = "0.1.0"
+edition = "2021"
+description = "A beautiful native GUI Markdown editor"
+
+[[bin]]
+name = "lumen"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+pulldown-cmark = "0.12"
+rfd = "0.15"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
